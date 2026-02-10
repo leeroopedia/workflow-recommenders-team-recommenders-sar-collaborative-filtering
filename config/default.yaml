@@ -1,0 +1,63 @@
+# SAR Collaborative Filtering - Default Configuration
+# ===================================================
+
+# Dataset settings
+data:
+  # MovieLens dataset size: "100k", "1m", "10m", "20m", or "mock100" (for testing)
+  size: "100k"
+  # Local cache path for downloaded data (null = use temp directory)
+  local_cache_path: null
+
+# Column naming convention (matches recommenders library standard)
+columns:
+  user: "userID"
+  item: "itemID"
+  rating: "rating"
+  timestamp: "timestamp"
+  prediction: "prediction"
+
+# Data splitting settings
+splitting:
+  # Train/test split ratio (proportion of data for training)
+  ratio: 0.75
+  # Minimum number of ratings per user to include
+  min_rating: 1
+  # Stratification dimension: "user" or "item"
+  filter_by: "user"
+  # Random seed for reproducibility
+  seed: 42
+
+# SAR model parameters
+model:
+  # Similarity metric: "jaccard", "lift", "cooccurrence", "cosine",
+  # "inclusion index", "mutual information", "lexicographers mutual information"
+  similarity_type: "jaccard"
+  # Enable time decay weighting for user-item affinities
+  timedecay_formula: false
+  # Number of days until ratings are decayed by half (only used if timedecay_formula=true)
+  time_decay_coefficient: 30
+  # Co-occurrence threshold (pairs below this count are removed)
+  threshold: 1
+  # Normalize predictions to the original rating scale
+  normalize: false
+
+# Recommendation settings
+recommendation:
+  # Number of items to recommend per user
+  top_k: 10
+  # Remove items already seen during training from recommendations
+  remove_seen: true
+
+# Evaluation settings
+evaluation:
+  # Top-k cutoff for ranking metrics
+  k: 10
+  # Which metrics to compute
+  ranking_metrics:
+    - map
+    - ndcg_at_k
+    - precision_at_k
+    - recall_at_k
+  rating_metrics:
+    - rmse
+    - mae
